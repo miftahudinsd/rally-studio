@@ -1,0 +1,54 @@
+# OnePump: rewarded for staying
+address 0x3FEE39F962d008181cB0f17A1c4A71F7e8a1E2b8 | creator @holghars | 2026-12-01 s/d 2026-12-08 | period 7 hari x 1 | maxWinners 50 | alpha 3
+minFollowers 0 | minSorsa 0 | onlyVerified false | maxSubs/user 0 | allowOldTweets false
+GATE WEIGHTS: Alignment 1, Accuracy 1, Compliance 1, Originality 1
+METRIC WEIGHTS: EP 0.9, TQ 0.9, RT 0, LK 0, RP 0, QR 0.7, FR 0, IM 0
+Submissions terbaca: 103
+
+GOAL
+OnePump is a memecoin launchpad where creators are rewarded for staying, not for dumping. This campaign asks for one post that leads with the problem, launchpads pay creators to leave while communities hold the bag, and shows how OnePump changes the incentive: a creator share of every pool trade, monthly buy-backs funded by real activity, and trading competitions and a volume leaderboard to climb. Two or three sentences in your own voice beat a list of features.
+
+STYLE
+Confident, plain English, written as a creator or trader speaking to their own audience rather than as a brand. Lead with the problem, then the fix: memecoins feel like a casino because creators are paid to walk away, and OnePump rewards staying. Canton is where it happens, not the headline. Short and specific beats long, and one mechanic explained well beats a feature list. No price predictions, no guaranteed returns, no hype. English only.
+
+CAMPAIGN RULES
+- Must lead with the problem, not with Canton: launchpads reward creators for dumping and communities are left holding the bag
+- Must name OnePump and its line, creators are rewarded for staying, not for dumping
+- Must explain at least one concrete mechanism: the 0.2% creator share of every pool trade, the monthly CC-funded buy-back and burn, the trading competitions, or the memecoin leaderboard by volume
+- Must point to an action: trade on OnePump, climb the leaderboard, invite friends, or bring a community over
+- Must be in the poster's own words, in English
+- Don't present buy-backs or rewards as guaranteed: they follow real activity and the market still moves
+- Don't predict prices or market caps
+- Don't suggest wash trading, bots or fake holders
+- Don't state anything about OnePump that is not in the campaign context
+
+TARGET AUDIENCE
+EVERYONE
+
+## MISSION: Post your own OnePump take
+id mission-0 | type tweet | evaluateTweetText true | format null | active true
+
+DESCRIPTION
+Write a post in your own voice about OnePump and why the incentive matters. Lead with the problem in memecoin launchpads, then OnePump's fix, and close with what a reader should do: trade on OnePump, climb the trading competitions or the token leaderboard, or bring a community over. One clear mechanic told well is stronger than a list. Mention @onepumpcc in the post.
+
+RULES
+- Must lead with the problem in memecoin launchpads, creators are paid to dump and communities are left holding the bag
+- Must name OnePump and say creators are rewarded for staying, not for dumping
+- Must explain at least one mechanic: the 0.2% creator share of every pool trade, the monthly buy-back and burn funded by Featured status rewards, the trading competitions, or the memecoin leaderboard by volume
+- Must end with a clear action: trade, climb the leaderboard, invite friends, or bring a community
+- Don't promise buy-backs, profits or price targets
+- Don't suggest bots, wash trading or fake holders
+- Must mention @onepumpcc
+
+# KNOWLEDGE BASE
+OnePump is a memecoin launchpad built by the OneSwap team. It has been live since 12 November 2026, and 17,000+ people signed up to the waitlist before launch.
+
+The problem it answers: launchpads produce thousands of tokens a day, many sniped by bots within seconds, and a creator's best move today is to launch, sell and walk away, leaving communities holding the bag. Memecoins end up feeling like a casino, with no reason for anyone to stay.
+
+How a coin gets to Featured status: it graduates by filling its bonding curve at 250,000 CC (Canton Coin, the native token of Canton Network) and reaching OnePump's bar of $1M market cap and 1,000 holders. OneSwap then applies for Featured App status on Canton for the coin, and the creator pays nothing. Featured status earns CC rewards from Canton for real activity, and every month those rewards buy the coin back from its pool and burn it, for as long as the coin stays active, which means 50,000 trades and $1M volume a month. The creator keeps 0.2% of every pool trade.
+
+Other facts: tokens launched on OnePump are automatically listed on exchanges across Canton. Canton has no public mempool, so pending trades are not visible for bots to jump ahead of. Referrers earn 10% of OnePump's trading fees from every friend they invite, paid in CC. Invited friends get 0% fee on their first trade and 500 bonus Diamonds after it. Trading $JOSE gives +50% Diamonds.
+
+Trading competitions pay prizes to top traders by volume, and a memecoin leaderboard ranks tokens by trading volume with the top 3 tokens and their communities rewarded.
+
+The honest limits the brief sets: wash trading, bots or fake holders mean no Featured status. Buy-backs follow real activity, so they change month to month and are not a promise, the market still moves.

@@ -1,0 +1,5 @@
+window.__mp='start'; (async()=>{const H='miftahudinsd9';let p=[];for(let o=0;o<2000;o+=20){const j=await fetch(`/api/profile/${H}/submissions?limit=20&offset=${o}`).then(r=>r.json());p=p.concat(j.submissions||[]);if(!(j.submissions||[]).length||p.length>=j.total)break;}
+const camps=[...new Set(p.map(s=>s.campaignAddress))],out=[];let i=0;
+for(const a of camps){i++;window.__mp=i+'/'+camps.length;const d=await fetch('/api/campaigns/'+a).then(r=>r.json()).catch(()=>({}));const s=await fetch(`/api/submissions?campaignAddress=${a}&userXId=${H}&includeZeroPoints=true&includeDisqualified=true&orderByPoints=true`).then(r=>r.json()).catch(()=>[]);
+out.push({title:d.title,addr:a,subs:(Array.isArray(s)?s:[]).map(x=>({tweet:x.tweetId,ts:x.timestamp,raw:x.attoRawScore/1e18,dq:!!x.disqualifiedAt,an:Object.fromEntries((x.analysis||[]).map(y=>[y.category,{s:Number(y.atto_score)/1e18,m:Number(y.atto_max_score)/1e18,a:y.analysis}]))}))});}
+window.__my=out;window.__T=out.flatMap(c=>c.subs.map(s=>({...s,title:c.title}))).filter(s=>s.an['Content Alignment']&&!/disabled|automatic pass/i.test(s.an['Content Alignment'].a));window.__mp='DONE '+window.__T.length;})();'started'

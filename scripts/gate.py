@@ -108,21 +108,28 @@ if m:
 if re.search(r"one[- ]liner|single line|one line|single sentence|one sentence", (pref + "\n" + rules_txt).lower()):
     max_sent = 1
 longform = bool(re.search(r"long[- ]?form|\bthread\b(?!.{0,15}not)", (desc + "\n" + rules_txt).lower())) and not re.search(r"not a thread|no threads?", rules_txt.lower())
-short_req = bool(re.search(r"\bshort\b|concise|punchy|brief\b", (pref + "\n" + rules_txt).lower())) and not longform
-if max_sent is not None:
-    max_words = min(max_words, 25 * max_sent + 10)
-elif short_req:
-    max_words = min(max_words, 90)
-elif not longform:
-    max_words = min(max_words, 120)
-if short_req and re.search(r"\bshort\b", rules_txt.lower()) and not re.search(r"\d+\s*(char|word)", rules_txt.lower()):
+# hanya permintaan panjang POST yang dihitung; "short sentences/lines" (gaya kalimat) dan kata "brief" sebagai nama dokumen tidak
+short_req = bool(re.search(r"short (?:post|tweet|text|take|and|beats long|is better|wins)|keep it (?:short|brief|tight)|\bbe brief\b|\bconcise\b|\bpunchy\b|short[- ]form", (pref + "\n" + rules_txt).lower())) and not longform
+# Urutan sumber batas panjang: angka di rules > jumlah kalimat di brief > kata "short/punchy/concise" di brief > default skill.
+rules_has_limit = max_words < 10**6 or max_chars < 10**6
+len_source = "rules (angka)" if rules_has_limit else None
+if not rules_has_limit:
+    if max_sent is not None:
+        max_words = 25 * max_sent + 10; len_source = f"brief ({max_sent} kalimat)"
+    elif short_req:
+        max_words = 90; len_source = "brief (short/punchy/concise)"
+    elif not longform:
+        max_words = 120; len_source = "default skill (brief tidak menyebut panjang)"
+    else:
+        len_source = "brief (longform)"
+if re.search(r"\b(must be |keep (?:it|the post) |be )short\b|\bshort post\b", rules_txt.lower()) and not re.search(r"\d+\s*(char|word)", rules_txt.lower()):
     max_chars = min(max_chars, 280)   # default CC untuk "short" tanpa angka
 english = bool(re.search(r"english only|in english|must be (written )?in english", (pref + "\n" + rules_txt).lower()))
 
 C = []
 C.append(f"Mission: {M['title']}  ({meta.strip().splitlines()[0] if meta.strip() else ''})")
 C.append(f"Sumber fakta: {'HANYA goal/style/description/rules (rules melarang fakta di luar campaign context; KB tidak dilihat evaluator CC)' if ctx_only else 'KB boleh dipakai, kutip persis'}")
-C.append(f"Panjang: maks {max_words if max_words < 10**6 else '-'} kata" + (f", maks {max_sent} kalimat (dari brief)" if max_sent else "") + (f", maks {max_chars} karakter X" if max_chars < 10**6 else "") + (f", min {min_words} kata" if min_words else "") + (", LONGFORM diminta" if longform else ""))
+C.append(f"Panjang [{len_source}]: maks {max_words if max_words < 10**6 else '-'} kata" + (f", maks {max_sent} kalimat (dari brief)" if max_sent else "") + (f", maks {max_chars} karakter X" if max_chars < 10**6 else "") + (f", min {min_words} kata" if min_words else "") + (", LONGFORM diminta" if longform else ""))
 C.append(f"Bahasa: {'Inggris saja' if english else 'ikuti rules'}")
 C.append("Baris rules (semua mengikat CC):")
 for i, rl in enumerate(rule_lines, 1):

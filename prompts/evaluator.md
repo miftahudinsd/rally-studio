@@ -4,10 +4,17 @@ Jalankan SETELAH `gate.py` memberi `READY-ALLOWED: YES`. Pakai tool Agent (`gene
 Kirim **tiga agent terpisah**, masing-masing hanya menerima data yang memang dilihat evaluator Rally untuk gate itu.
 Agent tidak boleh ikut menulis atau merevisi draf. Isi `[...]` dengan teks asli dari `campaign.txt`, `similar.txt`, dan draf.
 
-Aturan pemakaian hasil:
-- Setiap kutipan kelemahan yang valid wajib diperbaiki di draf, lalu `gate.py` dijalankan ulang, lalu agent baru dijalankan sekali lagi (maks 2 putaran).
-- Skor dari agent bukan bukti lolos. Yang dipakai hanya kutipan kelemahannya.
-- Kutipan yang dianggap tidak valid ditulis di laporan beserta alasannya.
+Aturan pemakaian hasil (kenapa diubah: agent yang disuruh "keras" SELALU menemukan kutipan, jadi syarat "nol kutipan" tidak pernah konvergen dan cuma membakar limit):
+- Setiap kutipan wajib diberi severity oleh agent:
+  - CRITICAL: melanggar baris RULES/MISSION secara literal, atau klaim yang salah menurut KB. Bisa membuat gate 0/1.
+  - MAJOR: menurunkan satu gate atau EP/TQ dan menyebut kriteria spesifik + kutipan persis.
+  - MINOR: gaya, pilihan kata, nit, preferensi.
+- Yang WAJIB diperbaiki hanya CRITICAL dan MAJOR yang valid. MINOR dicatat sebagai risiko, tidak memblokir READY.
+- Total maksimal 2 putaran per draf. Putaran 2 hanya mengecek perbaikan dari putaran 1. Setelah putaran 2 TIDAK ADA putaran 3:
+  status READY jika gate.py YES, tidak ada CRITICAL, dan CC serta IA = 2. Sisa MAJOR/MINOR ditulis sebagai "risiko diketahui".
+  Jangan menyuruh pengguna "cek ulang versi ini" sebagai langkah berikutnya.
+- Kutipan tidak valid (fakta yang ada di KB/GOAL tapi agent tanpa KB tidak tahu, detail personal dari pengguna, string literal rules) langsung dicoret.
+- Skor dari agent bukan bukti lolos dan bukan skor resmi Rally.
 
 ---
 
@@ -28,7 +35,7 @@ Nilai 0-2. Untuk setiap baris RULES tulis: SATISFIED/VIOLATED + kutipan persis d
 - Jika RULES melarang fakta di luar campaign context: setiap angka, syarat, atau fakta produk di POST yang tidak tertulis
   di GOAL, STYLE, MISSION DESCRIPTION, atau RULES adalah VIOLATED, walaupun mungkin benar di tempat lain.
 - Posisi: "lead with" = kalimat pertama/kedua, "end with" = baris terakhir.
-Bersikap paling ketat. Output: skor, daftar VIOLATED dengan kutipan, lalu daftar kalimat yang paling berisiko.
+Bersikap paling ketat. Output: skor, daftar VIOLATED dengan kutipan dan severity (CRITICAL/MAJOR/MINOR), lalu kalimat paling berisiko.
 ```
 
 ## Agent 2: CA + IA (DENGAN knowledge base)
@@ -46,7 +53,7 @@ POST: [draf persis] (panjang: [n] kata, [n] karakter)
 CA 0-2: Message Accuracy, Terminology (istilah resmi), Value Proposition (USP jelas), Brand Consistency (nada sesuai STYLE,
 termasuk panjang yang diminta GOAL/STYLE), Target Audience (pain point). IA 0-2: 2 jika tidak ada klaim salah/menyesatkan;
 pengalaman pribadi dan opini bukan klaim faktual.
-Skor di bawah 2 wajib mengutip kalimat persis dari POST. Output: skor per gate, kutipan kelemahan, dan permintaan GOAL/STYLE
+Skor di bawah 2 wajib mengutip kalimat persis dari POST. Output: skor per gate, kutipan kelemahan dengan severity (CRITICAL/MAJOR/MINOR), dan permintaan GOAL/STYLE
 yang tidak terpenuhi (misal "two or three sentences").
 ```
 
@@ -65,6 +72,6 @@ tanpa detail perilaku atau benda.
 EP 0-5: Hook, CTA, Structure, Conversation Potential, Value Delivery.
 TQ 0-5: Language Mechanics, Structure & Formatting, Platform Optimization, Media Integration, Thread Composition.
 Skor di bawah maksimum WAJIB menyebut kriteria yang gagal dan mengutip kalimat persis dari POST.
-Jika tidak bisa mengutip bukti konkret, beri skor maksimum. Bersikap keras.
-Output: skor per kategori, kriteria terlemah + kutipan, lalu semua kutipan yang bisa dipakai memotong skor, urut paling berisiko.
+Jika tidak bisa mengutip bukti konkret, beri skor maksimum. Bersikap keras. Kamu tidak punya KB: jangan menilai fakta produk sebagai tidak terverifikasi (itu tugas IA).
+Output: skor per kategori, kriteria terlemah + kutipan, lalu semua kutipan yang bisa memotong skor dengan severity (CRITICAL/MAJOR/MINOR), urut paling berisiko.
 ```

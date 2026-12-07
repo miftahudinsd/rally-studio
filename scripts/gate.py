@@ -119,7 +119,7 @@ if not rules_has_limit:
     elif short_req:
         max_words = 90; len_source = "brief (short/punchy/concise)"
     elif not longform:
-        max_words = 120; len_source = "default skill (brief tidak menyebut panjang)"
+        max_words = 300; len_source = "default skill (brief tidak menyebut panjang)"
     else:
         len_source = "brief (longform)"
 if re.search(r"\b(must be |keep (?:it|the post) |be )short\b|\bshort post\b", rules_txt.lower()) and not re.search(r"\d+\s*(char|word)", rules_txt.lower()):

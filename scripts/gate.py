@@ -384,7 +384,9 @@ if subs_n > 0:
             sent = m.group(1).strip(); sl = sent.lower()
             scores = [float(x) for x in re.findall(r"~([01]\.\d+)", blk)]
             top_s = max(scores) if scores else 0
-            exempt = any(t and t in sl for t in tagl) or (sent == last and any(a in sl for a in acts))
+            # baris akhir wajib dari rules (mis. "Day 4 on Rally") dipakai semua peserta: bukan kemiripan
+            req_end = sent == last and end_re[0] is not None and end_re[0].search(sent)
+            exempt = any(t and t in sl for t in tagl) or (sent == last and any(a in sl for a in acts)) or bool(req_end)
             if top_s >= 0.6 and not exempt:
                 who = (re.search(r"~[01]\.\d+ (@\w+): \"(.{0,80})", blk) or [None, "", ""])
                 B(f"Kalimat mirip kutipan pesaing ({top_s:.2f}, {who[1]}): \"{sent[:80]}\" → tulis ulang dengan detail sendiri")

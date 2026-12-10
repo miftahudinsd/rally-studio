@@ -10,9 +10,15 @@ Aturan pemakaian hasil (kenapa diubah: agent yang disuruh "keras" SELALU menemuk
   - MAJOR: menurunkan satu gate atau EP/TQ dan menyebut kriteria spesifik + kutipan persis.
   - MINOR: gaya, pilihan kata, nit, preferensi.
 - Yang WAJIB diperbaiki hanya CRITICAL dan MAJOR yang valid. MINOR dicatat sebagai risiko, tidak memblokir READY.
-- Total maksimal 2 putaran per draf. Putaran 2 hanya mengecek perbaikan dari putaran 1. Setelah putaran 2 TIDAK ADA putaran 3:
-  status READY jika gate.py YES, tidak ada CRITICAL, dan CC serta IA = 2. Sisa MAJOR/MINOR ditulis sebagai "risiko diketahui".
-  Jangan menyuruh pengguna "cek ulang versi ini" sebagai langkah berikutnya.
+- Total maksimal 2 putaran perbaikan per draf, ditambah paling banyak 1 putaran VERIFIKASI untuk draf final.
+  Putaran verifikasi hanya boleh dipakai setelah semua MAJOR dari putaran 2 diperbaiki, memakai satu agent gabungan
+  (semua kategori), dan hanya MINOR yang boleh diperbaiki setelahnya (lalu gate dijalankan ulang).
+- Status (definisi lengkap di skill audit-rally): READY jika gate.py YES, tidak ada CRITICAL, dan prediksi putaran terakhir
+  semua gate 2 serta EP dan TQ 5. AMAN DIPOST jika gate YES, tidak ada CRITICAL, CC dan IA = 2, tapi ada kategori di bawah target.
+  Sisa MAJOR/MINOR ditulis sebagai "risiko diketahui". Jangan menyuruh pengguna "cek ulang versi ini" sebagai langkah berikutnya.
+- Temuan MAJOR yang menyangkut makna (ide, alasan, alur logika) diperbaiki dengan menyusun ulang paragraf terkait, bukan
+  menambal satu kalimat. Setiap perubahan wajib menyebut kategori yang bisa ikut turun.
+- Agent gabungan boleh dipakai: satu agent dengan semua data (KB ditandai "hanya untuk CA/IA"), output tabel skor + kutipan.
 - Kutipan tidak valid (fakta yang ada di KB/GOAL tapi agent tanpa KB tidak tahu, detail personal dari pengguna, string literal rules) langsung dicoret.
 - Skor dari agent bukan bukti lolos dan bukan skor resmi Rally.
 

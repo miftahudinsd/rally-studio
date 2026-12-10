@@ -1,0 +1,73 @@
+# Your Job Before Crypto
+address 0xB84c34cbD31C810EeaA80EA80Ae9a73837a999d7 | creator @sergiosharky | 2026-12-05 s/d 2026-12-12 | period 7 hari x 1 | maxWinners 0 | alpha 1
+minFollowers 0 | minSorsa 0 | onlyVerified false | maxSubs/user 0 | allowOldTweets false
+GATE WEIGHTS: Alignment 1, Accuracy 1, Compliance 1, Originality 1
+METRIC WEIGHTS: EP 1, TQ 0.6, RT 0, LK 0, RP 0, QR 1, FR 0, IM 0
+Submissions terbaca: 29
+
+GOAL
+The US jobs report came in flat this week and work is all over the timeline. Tell us the job you had before crypto, or the one you still have, and one thing it taught you that you still use in crypto. Tag one creator to share theirs and sign with your Rally streak. One period of 7 days.
+
+STYLE
+A short story in first person, like telling a friend what you did before crypto. The job, the one thing it taught you, the creator you tag and your Rally streak. Real and yours.
+
+CAMPAIGN RULES
+- Original content in any language.
+- You must mention @RallyOnChain in your post.
+- Em dashes (—) are not allowed.
+- Highly generic or AI-generated-looking content is not allowed.
+- Do not start the post with a mention or hashtag.
+
+TARGET AUDIENCE
+EVERYONE
+
+## MISSION: Tell us your job before crypto
+id mission-0 | type tweet | evaluateTweetText true | format null | active true
+
+DESCRIPTION
+The jobs report came in flat this week and everyone is talking about work. Now tell us yours.
+
+Write the job you had before crypto, or the one you still have, and one thing it taught you that you still use in crypto, with a real moment behind it.
+
+Tag one creator with their @ to share theirs and sign with your Rally streak, like Day 4 on Rally.
+
+RULES
+- Must tell the job you had before crypto, or still have, and one thing it taught you, in your own words
+- Must tag one creator with their @
+- Must end with your day streak on Rally, for example Day 4 on Rally
+- Must mention @RallyOnChain
+- Original post, not a reply or a repost
+
+# KNOWLEDGE BASE
+## What Rally is
+Rally is a marketing protocol built on GenLayer. Projects put a prize pool on Rally and creators post about them on X, and the best posts get paid. Anyone with an X account can join the campaigns at app.rally.fun.
+
+Each post is scored on its text (images are not read): how well it fits the campaign, accuracy, compliance with the rules, originality and quality, plus the real engagement it gets.
+
+## RLPs, Rally's points
+- RLPs (Rally Points) are Rally's points.
+- Today you use RLPs to pay for your submissions to campaigns, to enter campaigns reserved for RLP holders, and they count for whitelists and tiers.
+- You earn RLPs in RLP campaigns like this one, by staking a Wingston NFT and through referrals.
+- Rally is building more utility for RLPs. New ways to use them are announced by @RallyOnChain.
+
+## How this campaign works
+- One period of 7 days. You can post once.
+- 60,000 RLPs in total.
+
+## Jobs in the news this week
+- The US November jobs report came out on 4 December 2026 (Bureau of Labor Statistics): payrolls were essentially flat, about 6,000 jobs lower, against forecasts of a gain of about 90,000.
+- Unemployment slipped to 4.0% from 4.1%, mostly because about 178,000 people left the labor force. September and October were revised down by 78,000 jobs combined.
+- Earlier that week, on 2 December, ADP said US private employers added 76,000 jobs in November. The eurozone jobless rate rose to 6.6% (reported on 2 December 2026).
+- The Fed meets on 8 and 9 December with these numbers on the table.
+
+## Your streak on Rally
+- On the new Rally every day you show up counts for your streak, and you see your day streak on your creator profile.
+- In this campaign you sign your post with your streak, for example: Day 4 on Rally.
+
+## About this campaign
+- Tell us the job you had before crypto, or the one you still have next to crypto. Any job counts: student, waiter, nurse, developer, call center, the family shop.
+- Share one thing that job taught you that you still use in crypto or as a creator, with a real moment behind it.
+- Funny or serious both work. Your own story beats any take on the jobs report.
+- Tag one creator with their @ and ask what job they had before crypto.
+- Sign with your day streak on Rally, for example Day 4 on Rally.
+- Text is enough. No image needed.

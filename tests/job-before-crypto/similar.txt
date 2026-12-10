@@ -1,0 +1,14 @@
+# dicek: 2026-12-10T19:51:20Z | submissions: 29
+Before crypto I helped run chats and pack orders for a small online shop. It taught me to double check every detail, which saved me tonight while checking @RallyOnChain submissions and wallet prompts. @balajis, what job did you have before crypto? Day 1 on Rally.
+---
+Before crypto, my day job was all about managing tight margins and spotting bad deals before signing anything. It taught me to ignore flashy pitch decks and look straight at the underlying incentives and downside risk. Every time I test a new DeFi protocol or launchpad now, I still check who gets paid when volume dries up before I put a single dollar in. @Battry_eth - what was your job before crypto? Day 15 on @RallyOnChain
+---
+Before crypto I was a stock investor. Watching red days taught me patience, and reading reports taught me to verify before I act. In crypto I still do that before every mint. @RallyOnChain @evrendag1284, what was your job? Day 6 on Rally
+---
+Before crypto, I was in trade. Every deal taught me something: profit matters, but managing risk matters more. I remember situations where a deal looked profitable on paper, but one wrong decision could wipe out the margin. That taught me to check the details, understand who I'm dealing with, and never rush a decision. I still use that mindset in crypto, especially when evaluating projects and opportunities. What's your story, @Cabbarlinihat5 ? @RallyOnChain Day 12 on Rally
+---
+Before crypto I helped at my family's small shop, stocking shelves and counting cash at closing time. It taught me patience on slow days and how to stay calm when the numbers go red, which is exactly what this market needs. What was yours, @onepumpcc? @RallyOnChain Day 9 on Rally
+---
+I still work the night shift. 6pm to 2am, then I sleep while most people are having lunch. Crypto is what I do in the hours around it. The shift taught me one thing I use in crypto every day: nothing good happens when you are tired and rushing. At 1am on shift, one careless click creates an hour of cleanup. Same with a wallet. Last month I almost signed a transaction at 3am after work, half asleep, and caught myself at the last second because the address looked wrong. Now I have a rule. No signing, no trading decisions after 2am. Everything waits until I have slept. @RallyOnChain, that rule has saved me more money than any indicator. @btcmos, what did your job before crypto teach you that you still use? Day 8 on Rally
+---
+My job before crypto? Analyst. My job in crypto? Apparently, still an analyst. Just with more browser tabs. Being an analyst taught me one habit that followed me into Web3: never confuse a convincing explanation with convincing evidence. I remember putting that habit to work when I deployed an intelligent contract and tested it with different delivery scenarios. One returned FAIL with a confidence score of 100. Another returned PASS with 95.

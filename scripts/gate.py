@@ -283,6 +283,8 @@ for pi, p in enumerate(posts, 1):
         ("em dash (—)", "—" in p and re.search(r"em.?dash", rules_txt, re.I)),
         ("diawali @ atau #", p.lstrip()[:1] in "@#"),
         ("spasi sebelum tanda baca", re.search(r"\w [,.;:!?](?:\s|$)", p)),
+        # autocomplete X menyisipkan spasi setelah mention ("@EVEDEX ," -> TQ 4, 2x): susun kalimat agar mention diikuti kata
+        ("mention langsung diikuti tanda baca (autocomplete X menyisipkan spasi)", re.search(r"@\w+[,.;:!?]", p)),
         ("titik ganda", re.search(r"(?<!\.)\.\.(?!\.)", p)),
         ("URL media mentah", re.search(r"pbs\.twimg|t\.co/", p)),
         ("markdown", re.search(r"\*\*|__|^#{1,6} ", p, re.M)),
@@ -386,6 +388,9 @@ if subs_n > 0:
             top_s = max(scores) if scores else 0
             # baris akhir wajib dari rules (mis. "Day 4 on Rally") dipakai semua peserta: bukan kemiripan
             req_end = sent == last and end_re[0] is not None and end_re[0].search(sent)
+            # URL yang diwajibkan rules (mis. post yang harus di-quote) juga bukan kemiripan
+            req_url = re.fullmatch(r"https?://\S+", sent.strip()) and sent.strip().rstrip(".").lower() in rules_txt.lower()
+            req_end = req_end or req_url
             exempt = any(t and t in sl for t in tagl) or (sent == last and any(a in sl for a in acts)) or bool(req_end)
             if top_s >= 0.6 and not exempt:
                 who = (re.search(r"~[01]\.\d+ (@\w+): \"(.{0,80})", blk) or [None, "", ""])

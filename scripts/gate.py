@@ -7,7 +7,7 @@ Pakai:
 campaign.txt : teks brief hasil scripts/harvest.js (get_page_text), disimpan apa adanya.
 draft.txt    : draf persis. Thread: pisahkan tiap post dengan baris '---'.
 similar.txt  : baris pertama '# dicek: <ISO waktu> | submissions: <n>', lalu teks asli post pesaing terdekat dipisah '---'.
-answers.txt  : jawaban butir MANUAL, satu per baris: 'M3 | <kutipan persis dari draf>' (atau 'P1 | pengguna: ...' / 'P1 | hipotetis').
+answers.txt  : jawaban butir MANUAL, satu per baris: 'M3 | <kutipan persis dari draf>' (atau 'P1 | pengguna: ...' / 'P1 | hipotetis'). Mission yang meminta pengalaman nyata butuh 'LIVED | pengguna: <detail>'.
 
 Output: kontrak brief, semua cek, lalu 'READY-ALLOWED: YES' atau 'READY-ALLOWED: NO' + daftar penyebab.
 Aturan: hanya YES yang boleh diberi status READY. Tidak ada pengecualian lisan.
@@ -173,6 +173,9 @@ for i, rl in enumerate(rule_lines, 1):
         u = u.rstrip(".")
         if neg:
             res.append(("GAGAL" if u.lower() in dl else "OK", f"URL {u} dilarang"))
+        elif re.search(r"\b(quote|reply|replies|retweet|repost)\b", low) and re.search(r"(x|twitter)\.com/[^/\s]+/status/\d+", u):
+            # quote/reply tidak menaruh URL di teks; relasinya dicek dari metadata saat post
+            res.append(("OK", f"relasi quote/reply ke {u} dicek dari metadata (bukan teks)"))
         else:
             res.append(("OK", f"URL {u} persis") if u in flat else ("GAGAL", f"URL {u} tidak persis/tidak ada"))
     for tg in re.findall(r"(?<![\w])[#$][A-Za-z][A-Za-z0-9_]+", rl):
@@ -244,7 +247,14 @@ for i, rl in enumerate(rule_lines, 1):
     mt = re.search(r"(?:its line|tagline|the line|and say|say that|saying)[,:]?\s+(.+)$", rl, re.I)
     if mt:
         line_req = mt.group(1).strip(" .")
-        res.append(("OK" if line_req.lower() in dl else "GAGAL", f"kalimat wajib persis: \"{line_req}\""))
+        before = rl[:mt.start()].lower()
+        if re.search(r"(don'?t|do not|never|not|avoid|no)\s*(\w+\s*){0,2}$", before):
+            # "do not say that X or that Y" = larangan, bukan kalimat wajib
+            banned = [x.strip(" .\"'").lower() for x in re.split(r",?\s+or\s+(?:that\s+)?|,\s+", line_req) if len(x.strip(" .")) > 3]
+            hit = [x for x in banned if x in dl]
+            res.append(("GAGAL" if hit else "OK", "klaim terlarang: " + ("; ".join(hit) if hit else "tidak muncul persis di draf (cek makna lewat IA)")))
+        else:
+            res.append(("OK" if line_req.lower() in dl else "GAGAL", f"kalimat wajib persis: \"{line_req}\""))
     if re.search(r"campaign context|campaign material", low):
         res.append(("OK" if ctx_only and not (kb_only_nums_pre or kb_only_terms_pre) else "OK", "dicek di bagian sumber fakta"))
     if re.search(r"own words|own voice", low):
@@ -412,6 +422,18 @@ for s in sentences(flat):
         if not a: B(f"{k} klaim personal tanpa jawaban di answers.txt: \"{s.strip()[:90]}\" (tulis '{k} | pengguna: <detail yang diberikan pengguna>' atau '{k} | hipotetis')")
         elif a.lower().startswith("hipotetis") and not hyp: B(f"{k} ditandai hipotetis tapi kalimat tidak memakai penanda (Imagine/Suppose/If I)")
         elif not re.match(r"(pengguna|hipotetis)", a.lower()): B(f"{k} jawaban harus diawali 'pengguna:' atau 'hipotetis'")
+# mission/style yang meminta pengalaman nyata: hipotetis tidak cukup untuk READY
+LIVED_RE = r"seen (it )?yourself|something you have seen|you have (actually )?(seen|used|tried|played|been)|actually sat|your own experience|lived experience|tell us about (the|a) time|from experience|back it with|first.?hand"
+if re.search(LIVED_RE, pref + "\n" + rules_txt, re.I):
+    a = answers.get("LIVED", "")
+    if not a.lower().startswith("pengguna"):
+        B("LIVED: mission/style meminta pengalaman nyata. Tanyakan pengalaman pengguna dulu, lalu tulis 'LIVED | pengguna: <detail yang diberikan pengguna>' di answers.txt. Skenario hipotetis tidak cukup untuk READY")
+# preferensi pengguna: label "AI" tidak dipakai di teks post, kecuali rules mewajibkannya
+if re.search(r"\bAI\b", flat) and not any(re.search(r"\bAI\b", l) and not neg_re.search(l) and re.search(r"\b(must|mention|include|use)\b", l, re.I) for l in rule_lines):
+    B("Kata \"AI\" muncul di draf (preferensi pengguna: jangan pakai label AI). Ganti dengan 'model', 'grader', 'validator' atau istilah resmi lain")
+# status fitur: KB/brief menulis rencana (will/planned/coming), draf menulis sudah jalan (now/already/is live)
+if re.search(r"\b(will be|planned|coming soon|coming to|is coming|not (yet )?live|not on mainnet)\b", brief_all) and re.search(r"\b(now (sends|scores|runs|uses|routes|lets)|already (sends|scores|runs|uses|live)|is (now )?live|went live)\b", flat, re.I):
+    MAN("STATUS FITUR: brief/KB menyebut fitur masih rencana (will/planned/coming), draf menulis seolah sudah jalan → kutip kalimat draf yang sudah diganti ke bentuk rencana, atau 'n/a: <kutipan brief yang menyatakan sudah jalan>'", kind="na_ok")
 for label in ("USP", "PAIN"):
     MAN({"USP": "USP campaign (kutipan goal/KB) → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)",
          "PAIN": "pain point audiens → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)"}[label], kind="na_ok")

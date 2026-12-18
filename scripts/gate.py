@@ -19,6 +19,7 @@ ap.add_argument("campaign"); ap.add_argument("draft")
 ap.add_argument("--mission", type=int, default=1, help="nomor mission (1 = pertama)")
 ap.add_argument("--similar"); ap.add_argument("--answers")
 ap.add_argument("--kemiripan", help="output get_page_text dari kemiripan.js (bagian 2 dipakai)")
+ap.add_argument("--mine", help="teks post pengguna sendiri yang SUDAH disubmit di campaign ini (dipisah ---); wajib jika pernah submit")
 A = ap.parse_args()
 
 camp = open(A.campaign, encoding="utf-8").read()
@@ -437,6 +438,34 @@ if re.search(r"\b(will be|planned|coming soon|coming to|is coming|not (yet )?liv
 for label in ("USP", "PAIN"):
     MAN({"USP": "USP campaign (kutipan goal/KB) → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)",
          "PAIN": "pain point audiens → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)"}[label], kind="na_ok")
+# ---------- 5b. EP: kepadatan istilah teknis per paragraf (post-mortem GenLayer @kejoeth: EP 4) ----------
+GENERIC_TERMS = ["mainnet", "testnet", "validator", "validators", "panel", "panels", "consensus", "majority", "stake", "staked",
+                 "staking", "on-chain", "onchain", "explorer", "protocol", "oracle", "smart contract", "smart contracts", "gas",
+                 "model setup", "node", "nodes", "appeal", "appeals", "slashing", "tokenomics", "bridge", "layer"]
+kb_terms = set(m.group(0).lower() for m in re.finditer(r"\b[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)+\b", kb))
+kb_terms = {t for t in kb_terms if not re.match(r"(the|a|an|this|that|once|until|today|why|what|how)\b", t)}
+for i, para in enumerate([p for p in re.split(r"\n\s*\n", flat) if p.strip()], 1):
+    pl = re.sub(r"@\w+", " ", para.lower())
+    found = sorted({t for t in set(GENERIC_TERMS) | kb_terms if re.search(r"(?<![\w-])" + re.escape(t) + r"(?![\w-])", pl)})
+    # bentuk tunggal/jamak dihitung satu
+    found = sorted({re.sub(r"s$", "", t) for t in found})
+    if len(found) > 2:
+        B(f"Paragraf {i} memuat {len(found)} istilah teknis ({', '.join(found)}): maksimal 2 per paragraf, sisanya jelaskan dengan bahasa sehari-hari atau pindah paragraf (EP 4: 'introducing several specialized concepts together')")
+
+# ---------- 5c. OA: kemiripan dengan post pengguna sendiri di campaign yang sama (Vicsandy909: tesis sama, beda kata = OA 0) ----------
+if A.mine:
+    mine_posts = [m.strip() for m in re.split(r"\n-{3,}\n", open(A.mine, encoding="utf-8").read()) if m.strip()]
+    for j, mp in enumerate(mine_posts, 1):
+        mw_ = W(mp)
+        sh = sorted(g for g in grams(dw) & grams(mw_) if not all(x in STOP for x in g.split()))
+        a_, b_ = set(tok(flat)), set(tok(mp))
+        jac = len(a_ & b_) / max(1, len(a_ | b_))
+        info.append(f"post sendiri #{j}: kata isi sama {jac:.2f}, frasa 3 kata sama {len(sh)}")
+        if len(sh) > 3 or jac > 0.30:
+            B(f"Terlalu mirip post SENDIRI #{j} yang sudah disubmit (kata isi {jac:.2f}, frasa sama {len(sh)}: {'; '.join(sh[:6])}): post baru wajib ide, tesis dan urutan argumen baru, bukan revisi")
+elif subs_n > 0:
+    info.append("Jika pengguna sudah pernah submit di campaign ini, jalankan dengan --mine <teks post lama> (OA dibandingkan juga dengan post sendiri)")
+
 MAN("URUTAN: elemen yang posisinya TIDAK diatur rules tidak disusun persis mengikuti urutan daftar rules/brief (posisi yang diatur rules, misal lead with/end with, tetap dipatuhi) → kutip kalimat draf yang membuka bagian isi/mekanisme")
 head2 = " ".join(sentences(flat)[:2]).lower()
 for k, msg, early, kind in manual:

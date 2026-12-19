@@ -24,6 +24,10 @@ Aturan pemakaian hasil (kenapa diubah: agent yang disuruh "keras" SELALU menemuk
 
 ---
 
+Catatan pemakaian (Des 2026, The Pit Crew): satu agent gabungan (semua kategori, KB ditandai hanya untuk CA/IA) cukup
+untuk putaran 1 dan verifikasi jika limit terbatas. Suruh agent membaca file (`campaign.txt`, `similar.txt`, `draft.txt`)
+dengan Read, jangan menempel isinya. Simpan skor tiap versi; jika putaran baru lebih buruk, kembali ke versi terbaik.
+
 ## Agent 1: CC (TANPA knowledge base)
 
 ```
@@ -75,7 +79,10 @@ OA 0-2 (1 = acceptable, 2 = exceptional): Unique Perspective (beda dari pesan st
 Content Distinctiveness (beda dari post pesaing di atas, tanpa frasa umum/klise), Language Authenticity (tidak promosi),
 Creative Expression. Jangan memotong karena format. Sebutkan kalimat yang paling mirip post pesaing dan klaim personal
 tanpa detail perilaku atau benda.
-EP 0-5: Hook, CTA, Structure, Conversation Potential, Value Delivery.
+EP 0-5: Hook, CTA, Structure, Conversation Potential, Value Delivery. Periksa khusus: (1) CTA memakai gambar/istilah
+yang sama dengan isi, bukan dikotomi baru yang tidak disiapkan isi; (2) alasan untuk tim/target yang di-tag nyata
+(masalah yang sudah ada), bukan hanya permainan kata atau "kalau suatu saat"; (3) setiap unsur metafora punya pasangan
+di isi. CTA yang menggoda/menyindir dan CTA tanpa "why" bukan kelemahan dengan sendirinya.
 TQ 0-5: Language Mechanics, Structure & Formatting, Platform Optimization, Media Integration, Thread Composition.
 Skor di bawah maksimum WAJIB menyebut kriteria yang gagal dan mengutip kalimat persis dari POST.
 Jika tidak bisa mengutip bukti konkret, beri skor maksimum. Bersikap keras. Kamu tidak punya KB: jangan menilai fakta produk sebagai tidak terverifikasi (itu tugas IA).

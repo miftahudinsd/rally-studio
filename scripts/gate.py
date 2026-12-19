@@ -85,10 +85,12 @@ first, last = (lines[0].strip(), lines[-1].strip()) if lines else ("", "")
 block, manual, info = [], [], []   # block = penyebab NO
 def B(msg): block.append(msg)
 mid = [0]
-def MAN(msg, early=False, kind="quote"):
+alias = {}   # nama stabil (USP, PAIN, URUTAN, FITUR) -> nomor M, karena nomor M bisa bergeser saat draf berubah
+def MAN(msg, early=False, kind="quote", key=None):
     mid[0] += 1
     k = f"M{mid[0]}"
     manual.append((k, msg, early, kind))
+    if key: alias[k] = key
     return k
 
 # ---------- 1. KONTRAK BRIEF ----------
@@ -442,11 +444,17 @@ if re.search(r"\bAI\b", flat) and not any(re.search(r"\bAI\b", l) and not neg_re
     B("Kata \"AI\" muncul di draf (preferensi pengguna: jangan pakai label AI). Ganti dengan 'model', 'grader', 'validator' atau istilah resmi lain")
 # status fitur: KB/brief menulis rencana (will/planned/coming), draf menulis sudah jalan (now/already/is live)
 if re.search(r"\b(will be|planned|coming soon|coming to|is coming|not (yet )?live|not on mainnet)\b", brief_all) and re.search(r"\b(now (sends|scores|runs|uses|routes|lets)|already (sends|scores|runs|uses|live)|is (now )?live|went live)\b", flat, re.I):
-    MAN("STATUS FITUR: brief/KB menyebut fitur masih rencana (will/planned/coming), draf menulis seolah sudah jalan → kutip kalimat draf yang sudah diganti ke bentuk rencana, atau 'n/a: <kutipan brief yang menyatakan sudah jalan>'", kind="na_ok")
+    MAN("STATUS FITUR: brief/KB menyebut fitur masih rencana (will/planned/coming), draf menulis seolah sudah jalan → kutip kalimat draf yang sudah diganti ke bentuk rencana, atau 'n/a: <kutipan brief yang menyatakan sudah jalan>'", kind="na_ok", key="FITUR")
 for label in ("USP", "PAIN"):
     MAN({"USP": "USP campaign (kutipan goal/KB) → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)",
-         "PAIN": "pain point audiens → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)"}[label], kind="na_ok")
-MAN("URUTAN: elemen yang posisinya TIDAK diatur rules tidak disusun persis mengikuti urutan daftar rules/brief (posisi yang diatur rules, misal lead with/end with, tetap dipatuhi) → kutip kalimat draf yang membuka bagian isi/mekanisme")
+         "PAIN": "pain point audiens → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)"}[label], kind="na_ok", key=label)
+MAN("URUTAN: elemen yang posisinya TIDAK diatur rules tidak disusun persis mengikuti urutan daftar rules/brief (posisi yang diatur rules, misal lead with/end with, tetap dipatuhi) → kutip kalimat draf yang membuka bagian isi/mekanisme", key="URUTAN")
+# preferensi pengguna: CTA jangan selalu "why" (variasikan bentuknya, lihat thinking.md E5 di skill)
+last_sents = sentences(posts[-1]) if posts else []
+if any(re.search(r"\bwhy\b", x, re.I) for x in last_sents[-2:]):
+    info.append("CTA memakai 'why'. Pengguna tidak mau CTA selalu 'why': pastikan post sebelumnya tidak memakai bentuk yang sama, atau ganti dengan bentuk lain dari menu CTA")
+for k in list(alias):
+    if not answers.get(k) and answers.get(alias[k]): answers[k] = answers[alias[k]]
 head2 = " ".join(sentences(flat)[:2]).lower()
 for k, msg, early, kind in manual:
     a = answers.get(k, "")
@@ -474,7 +482,7 @@ if ctx_only: print(f"Fakta hanya-KB: angka {kb_only_nums or 0} | istilah {kb_onl
 if sim_note: print(sim_note)
 for x in info: print("INFO: " + x)
 print("\nBUTIR WAJIB-JAWAB (tulis di answers.txt):")
-for k, msg, _, _ in manual: print(f"  {k}: {msg}  → {'dijawab' if answers.get(k) else 'BELUM'}")
+for k, msg, _, _ in manual: print(f"  {k}{' (alias ' + alias[k] + ')' if k in alias else ''}: {msg}  → {'dijawab' if answers.get(k) else 'BELUM'}")
 print("\n" + "=" * 72)
 if block:
     print("READY-ALLOWED: NO")

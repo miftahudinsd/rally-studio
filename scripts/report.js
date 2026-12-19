@@ -21,6 +21,7 @@
   out.gate_fails = fails.map(s => line(s) + '\n' + G.filter(g => s.an[g] && s.an[g].s < 2).map(g => '  ' + short[g] + ' ' + s.an[g].s + ': ' + tail(s.an[g].a, 320)).join('\n')).join('\n\n');
   const me = R.subs.filter(s => (s.u || '').toLowerCase() === (R.me || '').toLowerCase());
   out.mine = me.length ? me.map(s => line(s) + '\n' + C.filter(c => s.an[c] && s.an[c].s < s.an[c].m).map(c => '  ' + short[c] + ' ' + s.an[c].s + '/' + s.an[c].m + ': ' + tail(s.an[c].a, 450)).join('\n')).join('\n\n') : '(belum ada submission Anda di campaign ini)';
+  out.urls = R.subs.map(s => '@' + s.u + ' | raw ' + s.raw.toFixed(2) + (s.dq ? ' | DQ' : '') + ' | https://x.com/i/status/' + s.tweet).join('\n') + '\n(buka tiap URL lalu tempel scripts/teks-post.js untuk teks utuh, simpan ke peserta.txt)';
   R.report = out;
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   document.body.innerHTML = '<article><pre style="white-space:pre-wrap">' + esc(Object.entries(out).map(([k, v]) => '##### ' + k.toUpperCase() + '\n' + v).join('\n\n')) + '</pre></article>';

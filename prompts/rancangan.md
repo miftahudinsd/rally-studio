@@ -19,12 +19,22 @@ Pengalaman pengguna tidak wajib. Tidak ada kejadian, angka, kerugian, aset, atau
 - Pembuka, kerangka, dan penutup yang dipakai banyak peserta.
 - Kelemahan yang dikutip evaluator (CTA generik, USP implisit, "same template", dst.).
 
+## 3b. Lapisan alasan (skill `thinking.md` A1–A2, B3)
+- Klaim inti / alasan target ditulis sebagai tangga: fakta → mekanisme → akibat bagi pelaku → akibat tak terlihat → taruhan.
+- Tumpukan alasan: minimal dua alasan yang saling menguatkan, salah satunya luka yang sudah ada (pengalaman umum/kasus publik),
+  bukan hanya identitas target atau andai-andai. Label kekuatan: luka nyata / identitas saja / hipotetis.
+- Fit-check: jika hanya ada alasan hipotetis dan tidak bisa disambungkan ke luka nyata apa pun → opsi 1 (lapor ke pengguna,
+  usulkan target/proyek lain sebelum menulis). Selain itu → opsi 2 (lanjut, perkuat alasan).
+
 ## 4. Kerangka dan alur
 - Kerangka yang dipilih (`craft.md` D) dan kenapa beda dari kerangka peserta terdekat.
 - Satu baris per paragraf: fungsi paragraf (hook / masalah / twist / klimaks / CTA, atau adegan / konflik / resolusi / makna).
 - Kalimat jembatan cerita → apa yang berubah dengan mekanisme campaign.
 - Satu insight yang layak di-save (≤12 kata), dibuktikan paragraf sebelumnya.
-- CTA: trade-off nyata, 2–3 opsi yang sama-sama masuk akal, plus "why".
+- Peta metafora (jika ada): unsur metafora = unsur nyata, satu baris per pasangan. Unsur tanpa pasangan dibuang.
+- Benang antarparagraf: kata/gambar yang dibawa dari paragraf satu ke berikutnya.
+- CTA: satu bentuk dari menu skill `thinking.md` E5, memakai gambar yang sama dengan isi. Jangan selalu "why";
+  bentuknya beda dari post sebelumnya. CTA menggoda/menyindir boleh.
 - Cek: setiap rujukan ("it", "that") punya anteseden, urutan waktu jelas, register tidak berubah saat brand masuk.
 
 ## 5. Baru menulis

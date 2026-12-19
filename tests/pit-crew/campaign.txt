@@ -1,0 +1,74 @@
+# The Pit Crew
+address 0xA62dA460DA9e3D6C7c7111E6eD0A16e8C83be5E3 | creator @anaregen | 2026-12-19 s/d 2026-12-24 | period 5 hari x 1 | maxWinners 100 | alpha 3
+minFollowers 100 | minSorsa 0 | onlyVerified false | maxSubs/user 5 | allowOldTweets false
+GATE WEIGHTS: Alignment 0.8, Accuracy 0.8, Compliance 0.6, Originality 0.6
+METRIC WEIGHTS: EP 0.9, TQ 0.9, RT 0, LK 0, RP 0, QR 0.2, FR 0, IM 0
+Submissions terbaca: 10
+
+GOAL
+Conduit kept the chain underneath GenLayer running all the way to launch. Like and quote the announcement, then tag one team that should have a crew like that behind it, with GenLayer as your example.
+
+STYLE
+Keep GenLayer in the driver's seat. One idea, with an example of your own.
+
+CAMPAIGN RULES
+.
+
+TARGET AUDIENCE
+EVERYONE
+
+## MISSION: The Conduit Announcement
+id mission-0 | type tweet | evaluateTweetText true | format null | active true
+
+DESCRIPTION
+Like and quote the announcement, then tag one team and tell them why they would want a crew like Conduit behind them. It can be a team building or about to launch its own chain, or an existing project on another chain that is not a Conduit client yet. Use GenLayer as your example.
+
+GenLayer is built to make the calls code can't make. To launch, it needed the chain underneath to simply work, and Conduit's team was next to GenLayer's at every step. Say that in your own words, and say why it applies to the team you are tagging.
+
+**Proposed angles**
+
+The launch you are waiting for. Tag a project whose chain you are looking forward to and tell them what GenLayer's launch shows about having the right infrastructure team.
+
+Focus on what only you can do. GenLayer put its energy into AI consensus and left the chain's infrastructure to Conduit. Tag a team with a hard problem of its own and make the case for doing the same.
+
+RULES
+- Must quote this post: https://x.com/GenLayer/status/2133962072559858074
+- Must mention @GenLayer and @conduitxyz in your post.
+- Must tag one team or project that does not work with Conduit yet: a team building its own chain, or an existing project on another chain. Check Conduit's website (conduit.xyz) to see who already works with them. One tag, chosen for a reason. No lists of tags.
+- Must use GenLayer as the example and explain in your own words why it applies to the team you tag. No empty hype, no copy paste and no rewording of the announcement.
+- Must be accurate based on the knowledge base. Conduit supports the chain: it does not run GenLayer's validators or its AI consensus.
+- Must not say mainnet. Say launch, or that the chain is live.
+- Must not promote or predict the price of any token.
+- Must be original content in any language.
+- Must not use em dashes.
+- Must not be highly generic or look AI generated.
+- Don't start the post with a mention or hashtag.
+
+# KNOWLEDGE BASE
+**What GenLayer is**
+GenLayer is the first chain built for AI decisions. Its validators run different AI models and reach consensus on the calls code can't make: questions that need judgment, where no single model or company should decide. That consensus is what makes GenLayer work, and it is GenLayer's own.
+
+**What Conduit is**
+@conduitxyz is an infrastructure provider that deploys and operates chains for other teams. For GenLayer, Conduit keeps the chain underneath everything running. GenLayer Chain is powered by Conduit.
+
+**The announcement**
+Published by @GenLayer: A warm welcome to Conduit as a GenLayer ecosystem partner. GenLayer is the first chain built for AI decisions. Our validators run different AI models and reach consensus on the calls code can't make, and Conduit keeps the chain underneath it all running. We've worked side by side this year, and their team was next to ours at every step up to launch. https://x.com/GenLayer/status/2133962072559858074
+
+**Who does what**
+Think of a race. GenLayer is the car and the driver: the AI validators, the consensus and the decisions are all GenLayer. Conduit is the pit crew: the team that keeps the track under the car in shape, so the car can do what it was built for.
+
+The pit crew does not drive and does not win the race. But no team launches without one, and a good crew is the difference between a clean launch and a bad day.
+
+**The short version**
+GenLayer makes the decisions. Conduit keeps the chain underneath running.
+
+**Get it right**
+Conduit is a support partner. It does not run GenLayer's validators, its AI or its consensus. Do not credit Conduit with how GenLayer makes decisions.
+Say "launch" or "the chain is live". Do not say mainnet: Intelligent Contracts are not on mainnet yet.
+Do not make technical claims about how the chain is built or secured beyond what is written here.
+No numbers have been published about the chain. Do not invent any.
+No price talk. Do not promote or predict the price of any token.
+Tag one team you actually follow, and say why you picked it. Before you tag, check conduit.xyz to see who already works with Conduit, and pick a team that is not there. Do not claim that team is joining Conduit or GenLayer, and do not attack other providers.
+
+**How this campaign counts**
+This campaign runs for five days and pays 10,000 GLP. It also feeds the GenLayer TGE leaderboard, which counts only GenLayer campaigns from 15 December for four weeks.

@@ -3,3 +3,5 @@ FITUR | n/a: Say "launch" or "the chain is live".
 USP | GenLayer leads the lift: validators running different models settle the calls that take judgment, so no one model gets the final say.
 PAIN | But anyone who has tried to catch a launch on a busy day knows the first minutes often get decided by transactions that never land, not by the coin.
 URUTAN | Launching a chain works the same way, and @GenLayer with @conduitxyz is a clean example of it.
+BUKTI | I checked Conduit's client list first, and they are not on it.
+P1 | pengguna: daftar klien di situs Conduit sudah dicek untuk post ini (20 Des 2026), pump.fun tidak ada

@@ -445,6 +445,10 @@ if re.search(r"\bAI\b", flat) and not any(re.search(r"\bAI\b", l) and not neg_re
 # status fitur: KB/brief menulis rencana (will/planned/coming), draf menulis sudah jalan (now/already/is live)
 if re.search(r"\b(will be|planned|coming soon|coming to|is coming|not (yet )?live|not on mainnet)\b", brief_all) and re.search(r"\b(now (sends|scores|runs|uses|routes|lets)|already (sends|scores|runs|uses|live)|is (now )?live|went live)\b", flat, re.I):
     MAN("STATUS FITUR: brief/KB menyebut fitur masih rencana (will/planned/coming), draf menulis seolah sudah jalan → kutip kalimat draf yang sudah diganti ke bentuk rencana, atau 'n/a: <kutipan brief yang menyatakan sudah jalan>'", kind="na_ok", key="FITUR")
+# aksi wajib yang tidak terlihat dari teks (cek situs/daftar klien): evaluator CC memberi 1 jika tidak ada bukti di teks
+# (The Pit Crew, Des 2026: CC 1 "unverified"; peserta yang menulis "I checked, X is not a client" dapat CC 2)
+if re.search(r"\b(check|verify|look up|confirm)\b[^.\n]{0,80}\b(website|site|\w+\.(xyz|com|io|org|app|fi|fun|net))\b", rules_txt, re.I):
+    MAN("BUKTI AKSI: rules meminta aksi yang tidak terlihat dari teks (cek situs/daftar). Tulis satu kalimat singkat di draf bahwa sudah dicek (hanya jika memang sudah dicek, tanpa URL jika rules tidak memintanya) → kutip kalimatnya", key="BUKTI")
 for label in ("USP", "PAIN"):
     MAN({"USP": "USP campaign (kutipan goal/KB) → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)",
          "PAIN": "pain point audiens → kutip kalimat draf yang membawanya (atau 'n/a: <alasan>' untuk campaign tanpa produk)"}[label], kind="na_ok", key=label)

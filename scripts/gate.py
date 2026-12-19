@@ -7,7 +7,7 @@ Pakai:
 campaign.txt : teks brief hasil scripts/harvest.js (get_page_text), disimpan apa adanya.
 draft.txt    : draf persis. Thread: pisahkan tiap post dengan baris '---'.
 similar.txt  : baris pertama '# dicek: <ISO waktu> | submissions: <n>', lalu teks asli post pesaing terdekat dipisah '---'.
-answers.txt  : jawaban butir MANUAL, satu per baris: 'M3 | <kutipan persis dari draf>' (atau 'P1 | pengguna: ...' / 'P1 | hipotetis'). Mission yang meminta pengalaman nyata butuh 'LIVED | pengguna: <detail>'.
+answers.txt  : jawaban butir MANUAL, satu per baris: 'M3 | <kutipan persis dari draf>' (atau 'P1 | pengguna: ...' / 'P1 | umum: ...' / 'P1 | publik: ...' / 'P1 | hipotetis'). Mission yang meminta pengalaman nyata butuh 'LIVED | pengguna: <detail>'.
 
 Output: kontrak brief, semua cek, lalu 'READY-ALLOWED: YES' atau 'READY-ALLOWED: NO' + daftar penyebab.
 Aturan: hanya YES yang boleh diberi status READY. Tidak ada pengecualian lisan.
@@ -419,9 +419,18 @@ for s in sentences(flat):
         pi += 1
         k = f"P{pi}"; a = answers.get(k, "")
         hyp = re.search(r"\b(imagine|suppose|say you|picture|if i)\b", s, re.I)
-        if not a: B(f"{k} klaim personal tanpa jawaban di answers.txt: \"{s.strip()[:90]}\" (tulis '{k} | pengguna: <detail yang diberikan pengguna>' atau '{k} | hipotetis')")
-        elif a.lower().startswith("hipotetis") and not hyp: B(f"{k} ditandai hipotetis tapi kalimat tidak memakai penanda (Imagine/Suppose/If I)")
-        elif not re.match(r"(pengguna|hipotetis)", a.lower()): B(f"{k} jawaban harus diawali 'pengguna:' atau 'hipotetis'")
+        al = a.lower()
+        if not a: B(f"{k} klaim personal tanpa jawaban di answers.txt: \"{s.strip()[:90]}\" (tulis '{k} | pengguna: <detail dari pengguna>', '{k} | umum: <momen sehari-hari>', '{k} | publik: <kasus + sumber>' atau '{k} | hipotetis')")
+        elif al.startswith("hipotetis") and not hyp: B(f"{k} ditandai hipotetis tapi kalimat tidak memakai penanda (Imagine/Suppose/If I)")
+        elif al.startswith("umum"):
+            # momen komposit hanya untuk hal kecil dan wajar: tanpa angka uang/persen, kerugian/keuntungan, aset, teman, pencapaian
+            if re.search(r"[$€£¥]|\d+\s*(%|k\b|x\b|usd|eth|btc|sol|usdt|usdc)|\b(lost|made|earned|profit|gained|rekt|liquidated|my (friend|cousin|brother|sister|boss|wallet|bag|portfolio)|won|ranked|top \d+|hired|promoted)\b", s, re.I):
+                B(f"{k} 'umum' tidak boleh untuk klaim spesifik (uang, angka, kerugian/keuntungan, aset, teman, pencapaian): \"{s.strip()[:90]}\" → pakai fakta 'pengguna:', ubah jadi hipotetis, atau kasus publik")
+            elif len(al.split(":", 1)[-1].strip()) < 5: B(f"{k} 'umum:' wajib diisi momen yang dimaksud")
+        elif al.startswith("publik"):
+            if len(al.split(":", 1)[-1].strip()) < 8: B(f"{k} 'publik:' wajib diisi kasus dan sumbernya")
+            MAN(f"{k} kasus publik ditulis sebagai kasus orang lain/berita, bukan pengalaman pengguna → kutip kalimat draf yang menandainya", kind="quote")
+        elif not re.match(r"(pengguna|hipotetis|umum|publik)", al): B(f"{k} jawaban harus diawali 'pengguna:', 'umum:', 'publik:' atau 'hipotetis'")
 # mission/style yang meminta pengalaman nyata: hipotetis tidak cukup untuk READY
 LIVED_RE = r"seen (it )?yourself|something you have seen|you have (actually )?(seen|used|tried|played|been)|actually sat|your own experience|lived experience|tell us about (the|a) time|from experience|back it with|first.?hand"
 if re.search(LIVED_RE, pref + "\n" + rules_txt, re.I):

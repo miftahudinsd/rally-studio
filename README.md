@@ -6,7 +6,7 @@ Toolkit for Rally On Chain **text** campaigns (no video). Used by the skills `ra
 | File | Runs in | What it does |
 |---|---|---|
 | `scripts/harvest.js` | browser, campaign page | Loads campaign + all submissions into `window.RALLY`, renders the brief (save it as `campaign.txt`) |
-| `scripts/report.js` | browser, after harvest | Score stats, top 10, angle map, gate failures, own history, URLs of every submission |
+| `scripts/report.js` | browser, after harvest | Score stats, top 10, angle map, gate failures, own history, URLs of every submission, and POLA: every full-score post (all gates 2, EP 5, TQ 5) with each category's evaluator reason, plus every below-target post with the reason for each missed category (source for the skill's ATM pattern matrix, `pola.txt`) |
 | `scripts/kemiripan.js` | browser, after harvest | Ranks all submissions vs the draft; matches each draft sentence to quoted competitor text (save as `kemiripan.txt`) |
 | `scripts/teks-post.js` | browser, an X post page | Full text of one post from the page title (the /quotes page truncates). Save to `peserta.txt` |
 | `scripts/poin.js` | browser, after harvest | Splits every submission's pts into quality vs engagement (gate multiplier M, Sorsa, Engagement Score, RQ part), board points (100 x pts^alpha), the writing ceiling, and what a target (`window.TARGET`) needs from engagement |

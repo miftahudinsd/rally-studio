@@ -77,7 +77,7 @@ POST: [draf persis]
 
 OA 0-2 (1 = acceptable, 2 = exceptional): Unique Perspective (beda dari pesan standar campaign), Personal Voice,
 Content Distinctiveness (beda dari post pesaing di atas, tanpa frasa umum/klise), Language Authenticity (tidak promosi),
-Creative Expression. Jangan memotong karena format. Sebutkan kalimat yang paling mirip post pesaing dan klaim personal
+Creative Expression. Jangan memotong karena format. Bentuk/kerangka yang mirip post pesaing bukan masalah dengan sendirinya; yang dinilai adalah ide, tesis, contoh, dan kalimat. Sebutkan kalimat yang paling mirip post pesaing dan klaim personal
 tanpa detail perilaku atau benda.
 EP 0-5: Hook, CTA, Structure, Conversation Potential, Value Delivery. Periksa khusus: (1) CTA memakai gambar/istilah
 yang sama dengan isi, bukan dikotomi baru yang tidak disiapkan isi; (2) alasan untuk tim/target yang di-tag nyata

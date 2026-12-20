@@ -19,6 +19,12 @@ Pengalaman pengguna tidak wajib. Tidak ada kejadian, angka, kerugian, aset, atau
 - Pembuka, kerangka, dan penutup yang dipakai banyak peserta.
 - Kelemahan yang dikutip evaluator (CTA generik, USP implisit, "same template", dst.).
 
+## 3a. Pola ATM (dari `pola.txt`)
+- Kerangka yang dipakai: ATM kerangka pemenang (sebut post-nya) atau kerangka lain + alasan.
+- Daftar POLA DITIRU sebagai syarat yang bisa dicek (posisi tag/alasan, panjang, jumlah paragraf, jenis CTA, punchline).
+- Daftar POLA DIHINDARI sebagai larangan konkret (contoh: "maksimal dua ide per paragraf", "alasan tag bukan andai-andai").
+- Isi (ide, tesis, contoh, target/tag, kalimat) harus beda dari semua peserta; bentuk boleh sama dengan pemenang.
+
 ## 3b. Lapisan alasan (skill `thinking.md` A1–A2, B3)
 - Klaim inti / alasan target ditulis sebagai tangga: fakta → mekanisme → akibat bagi pelaku → akibat tak terlihat → taruhan.
 - Tumpukan alasan: minimal dua alasan yang saling menguatkan, salah satunya luka yang sudah ada (pengalaman umum/kasus publik),

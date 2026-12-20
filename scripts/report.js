@@ -21,6 +21,11 @@
   out.gate_fails = fails.map(s => line(s) + '\n' + G.filter(g => s.an[g] && s.an[g].s < 2).map(g => '  ' + short[g] + ' ' + s.an[g].s + ': ' + tail(s.an[g].a, 320)).join('\n')).join('\n\n');
   const me = R.subs.filter(s => (s.u || '').toLowerCase() === (R.me || '').toLowerCase());
   out.mine = me.length ? me.map(s => line(s) + '\n' + C.filter(c => s.an[c] && s.an[c].s < s.an[c].m).map(c => '  ' + short[c] + ' ' + s.an[c].s + '/' + s.an[c].m + ': ' + tail(s.an[c].a, 450)).join('\n')).join('\n\n') : '(belum ada submission Anda di campaign ini)';
+  // POLA: bahan matriks pola per gate (skill Langkah 2 butir 5). Penuh = semua gate 2, EP 5, TQ 5.
+  const full = s => G.every(g => s.an[g] && s.an[g].s === 2) && s.an['Engagement Potential'] && s.an['Engagement Potential'].s === 5 && s.an['Technical Quality'] && s.an['Technical Quality'].s === 5;
+  const cats = [...G, 'Engagement Potential', 'Technical Quality', 'Reply Quality'];
+  out.pola = 'LOLOS TARGET (' + T.filter(full).length + '):\n' + T.filter(full).map(s => line(s) + '\n' + cats.filter(c => s.an[c]).map(c => '  + ' + short[c] + ' ' + s.an[c].s + ': ' + head(s.an[c].a, 420)).join('\n')).join('\n\n') +
+    '\n\nDI BAWAH TARGET (kategori yang tidak penuh):\n' + T.filter(s => !full(s) && !s.dq).map(s => line(s) + '\n' + cats.filter(c => s.an[c] && s.an[c].s < s.an[c].m).map(c => '  - ' + short[c] + ' ' + s.an[c].s + '/' + s.an[c].m + ': ' + tail(s.an[c].a, 380)).join('\n')).join('\n\n');
   out.urls = R.subs.map(s => '@' + s.u + ' | raw ' + s.raw.toFixed(2) + (s.dq ? ' | DQ' : '') + ' | https://x.com/i/status/' + s.tweet).join('\n') + '\n(buka tiap URL lalu tempel scripts/teks-post.js untuk teks utuh, simpan ke peserta.txt)';
   R.report = out;
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
